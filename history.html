@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student History</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>📜 Student History</h1>
+
+</header>
+
+<div class="history-container">
+
+<h2>History Dashboard</h2>
+
+<div style="display:flex;gap:15px;flex-wrap:wrap;">
+
+<button id="studentHistoryBtn">
+👨 Student History
+</button>
+
+<button id="deleteStudentBtn">
+🗑 Delete Student
+</button>
+
+</div>
+
+<hr style="margin:25px 0;">
+
+<label>Select Class</label>
+
+<select id="historyClass">
+
+<option value="">Select Class</option>
+
+<option>1st</option>
+<option>2nd</option>
+<option>3rd</option>
+<option>4th</option>
+<option>5th</option>
+<option>6th</option>
+<option>7th</option>
+<option>8th</option>
+<option>9th</option>
+<option>10th</option>
+<option>11th</option>
+<option>12th</option>
+
+</select>
+
+<label>Select Student</label>
+
+<select id="historyStudent">
+
+<option value="">Select Student</option>
+
+</select>
+
+<br><br>
+
+<button id="viewHistoryBtn">
+
+📋 View History
+
+</button>
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Date</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historyTable">
+
+<tr>
+
+<td colspan="2">
+
+No Attendance Record Found
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<br>
+
+<div class="summary">
+
+<h3>Total Present :
+<span id="totalPresent">0</span></h3>
+
+<h3>Total Absent :
+<span id="totalAbsent">0</span></h3>
+
+<h3>Attendance % :
+<span id="attendancePercent">0%</span></h3>
+
+</div>
+
+<br>
+
+<button onclick="window.location.href='index.html'">
+
+⬅ Back
+
+</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

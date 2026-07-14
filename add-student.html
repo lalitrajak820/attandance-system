@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Add Student</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>➕ Add Student</h1>
+
+</header>
+
+<div class="form-box">
+
+<label>Student Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<label>Student Name</label>
+<input type="text" id="studentName" placeholder="Enter Student Name">
+
+<label>Select Class</label>
+
+<select id="studentClass">
+
+<option value="">Select Class</option>
+
+<option>1st</option>
+<option>2nd</option>
+<option>3rd</option>
+<option>4th</option>
+<option>5th</option>
+<option>6th</option>
+<option>7th</option>
+<option>8th</option>
+<option>9th</option>
+<option>10th</option>
+<option>11th</option>
+<option>12th</option>
+
+</select>
+
+<label>Address</label>
+<input type="text" id="studentAddress" placeholder="Enter Address">
+
+<label>Father Name</label>
+<input type="text" id="fatherName" placeholder="Enter Father Name">
+
+<label>Mother Name</label>
+<input type="text" id="motherName" placeholder="Enter Mother Name">
+
+<label>Father Mobile</label>
+<input type="tel" id="fatherMobile" maxlength="10" placeholder="Father Mobile">
+
+<label>Mother Mobile</label>
+<input type="tel" id="motherMobile" maxlength="10" placeholder="Mother Mobile">
+
+<button id="saveBtn">
+💾 Save Student
+</button>
+
+<button id="editBtn">
+✏ Edit Student
+</button>
+
+<button id="deleteBtn">
+🗑 Delete Student
+</button>
+
+<input
+type="text"
+id="searchStudent"
+placeholder="🔍 Search Student">
+
+<br><br>
+
+<button onclick="window.location.href='index.html'">
+
+⬅ Back
+
+</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

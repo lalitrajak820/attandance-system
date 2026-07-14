@@ -1,299 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>Attendance System</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!-- 🔹 Google AdSense Script -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1075013446170382"
-     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f0f2f5;padding:10px}
-section{max-width:620px;margin:auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 0 12px rgba(0,0,0,.1)}
-input,button,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:6px;font-size:15px}
-button{background:#3f87a6;color:#fff;border:none;cursor:pointer}
-button:hover{background:#2e6f8e}
-h2{text-align:center}
-.hidden{display:none}
-nav{display:flex;justify-content:space-between;margin-top:10px}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-th,td{border:1px solid #ddd;padding:6px;text-align:center;vertical-align:middle}
-ul{list-style:none;padding:0;margin:0}
-li{padding:5px;border-bottom:1px solid #eee;display:flex;align-items:center}
-li img, td img{border-radius:50%;margin-right:8px;width:40px;height:40px}
-@media(max-width:600px){section{padding:15px}}
-</style>
+<title>Student Attendance System</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 </head>
+
 <body>
 
-<!-- Login Page -->
-<section id="loginPage">
-<h2>Login</h2>
-<input id="loginId" placeholder="Admin ID">
-<input id="loginPass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p id="loginMsg"></p>
-</section>
+<header>
 
-<!-- Registration Page -->
-<section id="regPage" class="hidden">
-<h2>Student Registration</h2>
-<p id="welcomeMsg"></p>
+<h1>🎓 Student Attendance System</h1>
 
-<input id="studentUsername" placeholder="UserName *">
-<input id="studentEmail" placeholder="Email *" type="email">
-<input id="studentPassword" placeholder="Password *" type="password">
-<input id="studentDoor" placeholder="Door/Block Number *">
-<input id="studentStreet" placeholder="Street/Block Name *">
-<input id="studentAddress" placeholder="Address *">
-<input id="studentPhoto" type="file" accept="image/*">
-<select id="studentCountry">
-  <option value="India">India</option>
-</select>
-<select id="studentState">
-  <option value="">Select State</option>
-  <option value="Madhya Pradesh">Madhya Pradesh</option>
-  <option value="Uttar Pradesh">Uttar Pradesh</option>
-  <option value="Maharashtra">Maharashtra</option>
-</select>
-<input id="studentCity" placeholder="City *">
-<input id="studentPincode" placeholder="Pincode *">
-<input id="studentPhoneCode" placeholder="Phone Code *" value="91">
-<input id="studentMobile" placeholder="Mobile *">
+</header>
 
-<button onclick="addStudent()">Add Student</button>
-<p id="regMsg"></p>
+<div class="container">
 
-<!-- 🔹 Google AdSense Ad (Registration Form के नीचे) -->
-<ins class="adsbygoogle"
-     style="display:block; margin:10px 0;"
-     data-ad-client="ca-pub-1075013446170382"
-     data-ad-slot="1234567890"   <!-- ⚠️ अपना सही Slot ID डालना -->
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+<div class="card">
 
-<nav>
-<button onclick="goPage('loginPage')">Back</button>
-<button onclick="goPage('markPage')">Next</button>
-</nav>
-</section>
+<div class="icon">➕</div>
 
-<!-- Mark Attendance Page -->
-<section id="markPage" class="hidden">
-<h2>Mark Attendance</h2>
-<input type="date" id="attDate">
-<input id="attName" placeholder="Student Name">
-<button onclick="mark('Present')">Present</button>
-<button onclick="mark('Absent')">Absent</button>
-<p id="attMsg"></p>
-<nav>
-<button onclick="goPage('regPage')">Back</button>
-<button onclick="goPage('delPage')">Next</button>
-</nav>
-</section>
+<h2>Add Student</h2>
 
-<!-- Delete Student Page -->
-<section id="delPage" class="hidden">
-<h2>Delete Student</h2>
-<input id="delName" placeholder="Name to Delete">
-<button onclick="deleteStudent()">Delete</button>
-<p id="delMsg"></p>
-<nav>
-<button onclick="goPage('markPage')">Back</button>
-<button onclick="goPage('sumPage')">Next</button>
-</nav>
-</section>
+<p>Add New Student Details</p>
 
-<!-- Summary Page -->
-<section id="sumPage" class="hidden">
-<h2>Attendance Summary</h2>
+<button onclick="window.location.href='add-student.html'">
 
-<h3>Daily Summary</h3>
-<input type="date" id="dailyDate">
-<button onclick="loadDaily()">Load Daily Summary</button>
-<div id="dailyBox">
-<h4>Present</h4>
-<ul id="presentList"></ul>
-<h4>Absent</h4>
-<ul id="absentList"></ul>
+Open
+
+</button>
+
 </div>
 
-<hr>
+<div class="card">
 
-<h3>Monthly Summary</h3>
-<input type="month" id="monthSel">
-<button onclick="loadMonthly()">Load Monthly Summary</button>
-<table>
-<thead>
-<tr>
-  <th>Photo</th>
-  <th>Name</th>
-  <th>Present</th>
-  <th>Absent</th>
-</tr>
-</thead>
-<tbody id="monthTable"></tbody>
-</table>
+<div class="icon">✅</div>
 
-<nav>
-<button onclick="goPage('delPage')">Back</button>
-<button onclick="goPage('loginPage')">Logout</button>
-</nav>
-</section>
+<h2>Student Attendance</h2>
 
-<script>
-const admins=[{id:"admin",pass:"1234",name:"Lalit"},{id:"teacher",pass:"abcd",name:"Vinod"}];
-const STUDENTS_KEY="students",RECORDS_KEY="records";
-let students=JSON.parse(localStorage.getItem(STUDENTS_KEY))||{};
-let records=JSON.parse(localStorage.getItem(RECORDS_KEY))||{};
-let currentAdmin="";
+<p>Mark Daily Attendance</p>
 
-function goPage(id){
-  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  if(id==="markPage") autoAbsent();
-}
+<button onclick="window.location.href='attendance.html'">
 
-function login(){
-  const id=document.getElementById("loginId").value.trim();
-  const pass=document.getElementById("loginPass").value.trim();
-  const admin=admins.find(a=>a.id===id&&a.pass===pass);
-  if(admin){currentAdmin=admin.name;document.getElementById("welcomeMsg").textContent="Welcome "+admin.name;goPage("regPage");}
-  else{msg("loginMsg","Invalid",false);}
-}
+Open
 
-function addStudent(){
-  let file = document.getElementById("studentPhoto").files[0];
-  if(!file){
-    msg("regMsg","Please upload photo",false);
-    return;
-  }
+</button>
 
-  let reader = new FileReader();
-  reader.onload = function(e){
-    let data = {
-      username: document.getElementById("studentUsername").value.trim(),
-      email: document.getElementById("studentEmail").value.trim(),
-      password: document.getElementById("studentPassword").value.trim(),
-      door: document.getElementById("studentDoor").value.trim(),
-      street: document.getElementById("studentStreet").value.trim(),
-      address: document.getElementById("studentAddress").value.trim(),
-      country: document.getElementById("studentCountry").value,
-      state: document.getElementById("studentState").value,
-      city: document.getElementById("studentCity").value.trim(),
-      pincode: document.getElementById("studentPincode").value.trim(),
-      phoneCode: document.getElementById("studentPhoneCode").value.trim(),
-      mobile: document.getElementById("studentMobile").value.trim(),
-      photo: e.target.result, // save Base64 photo
-      start: new Date().toISOString().slice(0,10)
-    };
+</div>
 
-    for(let key in data){
-      if(!data[key]){
-        msg("regMsg",`Please fill ${key}`,false);
-        return;
-      }
-    }
+<div class="card">
 
-    if(students[data.username]){
-      msg("regMsg","Already registered",false);
-      return;
-    }
+<div class="icon">📜</div>
 
-    students[data.username] = data;
-    save(STUDENTS_KEY,students);
-    msg("regMsg","Added: "+data.username,true);
-    document.querySelectorAll("#regPage input, #regPage select").forEach(el=>el.value="");
-    document.getElementById("studentCountry").value="India";
-  };
-  reader.readAsDataURL(file);
-}
+<h2>Student History</h2>
 
-function deleteStudent(){
-  let n=document.getElementById("delName").value.trim();
-  if(!students[n])return msg("delMsg","Not found",false);
-  delete students[n];
-  for(let d in records){
-    records[d].present=records[d].present.filter(x=>x!==n);
-    records[d].absent=records[d].absent.filter(x=>x!==n);
-  }
-  save(STUDENTS_KEY,students);save(RECORDS_KEY,records);
-  msg("delMsg","Deleted "+n,true);
-}
+<p>View Attendance History</p>
 
-function mark(status){
-  let n=document.getElementById("attName").value.trim();
-  let d=document.getElementById("attDate").value;
-  if(!n)return msg("attMsg","Enter name",false);
-  if(!students[n])return msg("attMsg","Register first",false);
-  records[d]=records[d]||{present:[],absent:[]};
-  records[d].present=records[d].present.filter(x=>x!==n);
-  records[d].absent=records[d].absent.filter(x=>x!==n);
-  records[d][status.toLowerCase()].push(n);
-  save(RECORDS_KEY,records);
-  msg("attMsg","Marked "+n+" "+status,true);
-  document.getElementById("attName").value="";
-}
+<button onclick="window.location.href='history.html'">
 
-function autoAbsent(){
-  let d=new Date().toISOString().slice(0,10);
-  if(!records[d])records[d]={present:[],absent:[]};
-  Object.keys(students).forEach(n=>{
-    if(!records[d].present.includes(n)&&!records[d].absent.includes(n)){
-      records[d].absent.push(n);
-    }
-  });
-  save(RECORDS_KEY,records);
-  document.getElementById("attDate").value=d;
-}
+Open
 
-function loadDaily(){
-  let date=document.getElementById("dailyDate").value;
-  document.getElementById("presentList").innerHTML="";
-  document.getElementById("absentList").innerHTML="";
-  if(!date||!records[date])return;
+</button>
 
-  records[date].present.forEach(n=>{
-    let photo = students[n]?.photo || "";
-    let imgTag = photo ? `<img src="${photo}">` : "";
-    document.getElementById("presentList").innerHTML+=`<li>${imgTag}${n}</li>`;
-  });
+</div>
 
-  records[date].absent.forEach(n=>{
-    let mob=students[n]?.mobile||"No Mobile";
-    let photo = students[n]?.photo || "";
-    let imgTag = photo ? `<img src="${photo}">` : "";
-    document.getElementById("absentList").innerHTML+=`<li>${imgTag}${n} - ${mob}</li>`;
-  });
-}
+</div>
 
-function loadMonthly(){
-  let month=document.getElementById("monthSel").value;
-  if(!month)return;
-  let tbody=document.getElementById("monthTable");
-  tbody.innerHTML="";
-  Object.keys(students).forEach(n=>{
-    let present=0,absent=0;
-    for(let d in records){
-      if(d.startsWith(month)){
-        if(records[d].present.includes(n))present++;
-        if(records[d].absent.includes(n))absent++;
-      }
-    }
-    let photo = students[n]?.photo || "";
-    let imgTag = photo ? `<img src="${photo}">` : "";
-    tbody.innerHTML+=`<tr><td>${imgTag}</td><td>${n}</td><td>${present}</td><td>${absent}</td></tr>`;
-  });
-}
+<footer>
 
-function msg(id,text,ok){let el=document.getElementById(id);el.style.color=ok?"green":"red";el.textContent=text;}
-function save(k,obj){localStorage.setItem(k,JSON.stringify(obj));}
-</script>
+<h3>Designed By ❤️ Nova AI</h3>
+
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
